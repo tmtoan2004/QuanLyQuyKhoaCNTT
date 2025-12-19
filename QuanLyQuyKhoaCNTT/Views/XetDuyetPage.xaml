@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="QuanLyQuyKhoaCNTT.Views.XetDuyetPage"
+             Title="Xét duyệt Chi"
+             BackgroundColor="#F5F5F5">
+
+    <Grid RowDefinitions="Auto,*" Padding="10">
+
+        <!-- Header -->
+        <HorizontalStackLayout Grid.Row="0" Spacing="10" Padding="10">
+            <Label Text="YÊU CẦU CHI CHỜ DUYỆT"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   TextColor="#0066B3"
+                   VerticalOptions="Center"
+                   HorizontalOptions="Start"/>
+
+            <Button Text="🔄"
+                    BackgroundColor="Transparent"
+                    TextColor="#0066B3"
+                    FontSize="20"
+                    WidthRequest="50"
+                    Command="{Binding LoadDataCommand}"
+                    HorizontalOptions="End"/>
+        </HorizontalStackLayout>
+
+        <!-- Danh sách yêu cầu chờ duyệt -->
+        <RefreshView Grid.Row="1" 
+                     IsRefreshing="{Binding IsBusy}"
+                     Command="{Binding LoadDataCommand}">
+            <CollectionView ItemsSource="{Binding DanhSachChoDuyet}"
+                           EmptyView="Không có yêu cầu nào chờ duyệt">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Margin="10,5" 
+                               Padding="15" 
+                               BackgroundColor="White"
+                               BorderColor="#FFC107"
+                               CornerRadius="8"
+                               HasShadow="True">
+                            <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" ColumnDefinitions="*,Auto">
+
+                                <!-- Người tạo -->
+                                <Label Grid.Row="0" Grid.Column="0"
+                                       Text="{Binding NguoiTaoName}"
+                                       FontSize="16"
+                                       FontAttributes="Bold"
+                                       TextColor="#0066B3"/>
+
+                                <!-- Số tiền -->
+                                <Label Grid.Row="0" Grid.Column="1"
+                                       Text="{Binding SoTien, StringFormat='{0:N0} VNĐ'}"
+                                       FontSize="20"
+                                       FontAttributes="Bold"
+                                       TextColor="#DC3545"/>
+
+                                <!-- Nội dung -->
+                                <Label Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"
+                                       Text="{Binding NoiDung}"
+                                       FontSize="15"
+                                       FontAttributes="Bold"
+                                       TextColor="#333333"
+                                       Margin="0,8,0,0"/>
+
+                                <!-- Ghi chú / Lý do -->
+                                <Label Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2"
+                                       Text="{Binding GhiChu}"
+                                       FontSize="13"
+                                       TextColor="#666666"
+                                       Margin="0,5,0,0"
+                                       LineBreakMode="WordWrap"/>
+
+                                <!-- Ngày giao dịch -->
+                                <Label Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2"
+                                       Text="{Binding NgayGiaoDich, StringFormat='Ngày tạo: {0:dd/MM/yyyy HH:mm}'}"
+                                       FontSize="12"
+                                       TextColor="#999999"
+                                       Margin="0,8,0,0"/>
+
+                                <!-- Nút duyệt/từ chối -->
+                                <HorizontalStackLayout Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2"
+                                                      Spacing="10" 
+                                                      Margin="0,15,0,0">
+                                    <Button Text="✅ Duyệt"
+                                            BackgroundColor="#28A745"
+                                            TextColor="White"
+                                            FontSize="14"
+                                            CornerRadius="5"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.ApproveCommand}"
+                                            CommandParameter="{Binding .}"
+                                            HorizontalOptions="FillAndExpand"/>
+
+                                    <Button Text="❌ Từ chối"
+                                            BackgroundColor="#DC3545"
+                                            TextColor="White"
+                                            FontSize="14"
+                                            CornerRadius="5"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.RejectCommand}"
+                                            CommandParameter="{Binding .}"
+                                            HorizontalOptions="FillAndExpand"/>
+                                </HorizontalStackLayout>
+
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+
+    </Grid>
+
+</ContentPage>

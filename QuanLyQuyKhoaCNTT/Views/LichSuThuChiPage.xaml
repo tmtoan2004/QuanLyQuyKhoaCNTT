@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="QuanLyQuyKhoaCNTT.Views.LichSuThuChiPage"
+             Title="Lịch sử Thu Chi"
+             BackgroundColor="#F5F5F5">
+
+    <Grid RowDefinitions="Auto,*" Padding="10">
+
+        <!-- Header với nút refresh -->
+        <HorizontalStackLayout Grid.Row="0" Spacing="10" Padding="10">
+            <Label Text="LỊCH SỬ THU CHI"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   TextColor="#0066B3"
+                   VerticalOptions="Center"
+                   HorizontalOptions="Start"/>
+
+            <Button Text="🔄"
+                    BackgroundColor="Transparent"
+                    TextColor="#0066B3"
+                    FontSize="20"
+                    WidthRequest="50"
+                    Command="{Binding LoadDataCommand}"
+                    HorizontalOptions="End"/>
+        </HorizontalStackLayout>
+
+        <!-- Danh sách giao dịch -->
+        <RefreshView Grid.Row="1" 
+                     IsRefreshing="{Binding IsBusy}"
+                     Command="{Binding LoadDataCommand}">
+            <CollectionView ItemsSource="{Binding DanhSachThuChi}"
+                           EmptyView="Chưa có giao dịch nào">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Margin="10,5" 
+                               Padding="15" 
+                               BackgroundColor="White"
+                               BorderColor="{Binding BorderColor}"
+                               CornerRadius="8"
+                               HasShadow="True">
+                            <Grid RowDefinitions="Auto,Auto,Auto,Auto" ColumnDefinitions="*,Auto">
+
+                                <!-- Loại giao dịch -->
+                                <Label Grid.Row="0" Grid.Column="0"
+                                       Text="{Binding LoaiGiaoDich}"
+                                       FontSize="16"
+                                       FontAttributes="Bold"
+                                       TextColor="{Binding TextColor}"/>
+
+                                <!-- Số tiền -->
+                                <Label Grid.Row="0" Grid.Column="1"
+                                       Text="{Binding SoTien, StringFormat='{0:N0} VNĐ'}"
+                                       FontSize="18"
+                                       FontAttributes="Bold"
+                                       TextColor="{Binding TextColor}"/>
+
+                                <!-- Nội dung -->
+                                <Label Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"
+                                       Text="{Binding NoiDung}"
+                                       FontSize="14"
+                                       TextColor="#333333"
+                                       Margin="0,5,0,0"/>
+
+                                <!-- Ghi chú -->
+                                <Label Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2"
+                                       Text="{Binding GhiChu}"
+                                       FontSize="12"
+                                       TextColor="#666666"
+                                       Margin="0,3,0,0"
+                                       LineBreakMode="WordWrap"/>
+
+                                <!-- Ngày và trạng thái -->
+                                <HorizontalStackLayout Grid.Row="3" Grid.Column="0" 
+                                                      Spacing="10" 
+                                                      Margin="0,8,0,0">
+                                    <Label Text="{Binding NgayGiaoDich, StringFormat='{0:dd/MM/yyyy HH:mm}'}"
+                                           FontSize="12"
+                                           TextColor="#999999"/>
+
+                                    <Frame Padding="5,2" 
+                                           BackgroundColor="{Binding StatusBackgroundColor}"
+                                           CornerRadius="3"
+                                           HasShadow="False">
+                                        <Label Text="{Binding TrangThai}"
+                                               FontSize="11"
+                                               TextColor="White"/>
+                                    </Frame>
+                                </HorizontalStackLayout>
+
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+
+    </Grid>
+
+</ContentPage>

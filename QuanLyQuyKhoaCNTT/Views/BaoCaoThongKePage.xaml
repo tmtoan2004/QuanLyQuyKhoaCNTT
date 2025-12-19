@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="QuanLyQuyKhoaCNTT.Views.BaoCaoThongKePage"
+             Title="Báo cáo Thống kê"
+             BackgroundColor="#F5F5F5">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="20" Padding="20">
+
+            <!-- Header -->
+            <Label Text="BÁO CÁO THỐNG KÊ"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   TextColor="#0066B3"
+                   HorizontalOptions="Center"/>
+
+            <!-- Chọn tháng/năm -->
+            <Frame BorderColor="#0066B3" 
+                   CornerRadius="10" 
+                   Padding="15"
+                   BackgroundColor="White"
+                   HasShadow="True">
+                <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="*,*" ColumnSpacing="10" RowSpacing="15">
+
+                    <Label Grid.Row="0" Grid.Column="0"
+                           Text="Chọn tháng"
+                           FontSize="14"
+                           TextColor="#333333"/>
+
+                    <Picker Grid.Row="1" Grid.Column="0"
+                            ItemsSource="{Binding Months}"
+                            SelectedItem="{Binding SelectedMonth}"
+                            FontSize="14"
+                            BackgroundColor="#F8F9FA"/>
+
+                    <Label Grid.Row="0" Grid.Column="1"
+                           Text="Chọn năm"
+                           FontSize="14"
+                           TextColor="#333333"/>
+
+                    <Picker Grid.Row="1" Grid.Column="1"
+                            ItemsSource="{Binding Years}"
+                            SelectedItem="{Binding SelectedYear}"
+                            FontSize="14"
+                            BackgroundColor="#F8F9FA"/>
+
+                </Grid>
+            </Frame>
+
+            <!-- Nút xem báo cáo -->
+            <Button Text="XEM BÁO CÁO"
+                    BackgroundColor="#0066B3"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    FontSize="16"
+                    CornerRadius="5"
+                    HeightRequest="50"
+                    Command="{Binding LoadBaoCaoCommand}"/>
+
+            <!-- Thống kê tổng quan -->
+            <Frame BorderColor="#0066B3" 
+                   CornerRadius="10" 
+                   Padding="20"
+                   BackgroundColor="White"
+                   HasShadow="True">
+                <VerticalStackLayout Spacing="15">
+
+                    <Label Text="THỐNG KÊ TỔNG QUAN"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="#0066B3"
+                           HorizontalOptions="Center"/>
+
+                    <!-- Tổng thu -->
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Grid.Column="0"
+                               Text="📈 Tổng Thu:"
+                               FontSize="16"
+                               TextColor="#333333"
+                               VerticalOptions="Center"/>
+                        <Label Grid.Column="1"
+                               Text="{Binding TongThu, StringFormat='{0:N0} VNĐ'}"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               TextColor="#28A745"
+                               VerticalOptions="Center"/>
+                    </Grid>
+
+                    <BoxView HeightRequest="1" Color="#E0E0E0"/>
+
+                    <!-- Tổng chi -->
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Grid.Column="0"
+                               Text="📉 Tổng Chi:"
+                               FontSize="16"
+                               TextColor="#333333"
+                               VerticalOptions="Center"/>
+                        <Label Grid.Column="1"
+                               Text="{Binding TongChi, StringFormat='{0:N0} VNĐ'}"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               TextColor="#DC3545"
+                               VerticalOptions="Center"/>
+                    </Grid>
+
+                    <BoxView HeightRequest="1" Color="#E0E0E0"/>
+
+                    <!-- Chênh lệch -->
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Grid.Column="0"
+                               Text="💰 Chênh lệch:"
+                               FontSize="16"
+                               TextColor="#333333"
+                               VerticalOptions="Center"/>
+                        <Label Grid.Column="1"
+                               Text="{Binding ChenhLech, StringFormat='{0:N0} VNĐ'}"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               TextColor="{Binding ChenhLechColor}"
+                               VerticalOptions="Center"/>
+                    </Grid>
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Số dư quỹ hiện tại -->
+            <Frame BorderColor="#FFD700" 
+                   CornerRadius="10" 
+                   Padding="20"
+                   BackgroundColor="#0066B3"
+                   HasShadow="True">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="SỐ DƯ QUỸ HIỆN TẠI"
+                           FontSize="16"
+                           TextColor="White"
+                           HorizontalOptions="Center"/>
+                    <Label Text="{Binding SoDuQuy, StringFormat='{0:N0} VNĐ'}"
+                           FontSize="28"
+                           FontAttributes="Bold"
+                           TextColor="#FFD700"
+                           HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Ghi chú -->
+            <Frame BorderColor="#E0E0E0" 
+                   CornerRadius="10" 
+                   Padding="15"
+                   BackgroundColor="#FFF9E6"
+                   HasShadow="False">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="💡 Lưu ý:"
+                           FontSize="14"
+                           FontAttributes="Bold"
+                           TextColor="#856404"/>
+                    <Label Text="• Báo cáo chỉ tính các giao dịch đã được duyệt"
+                           FontSize="12"
+                           TextColor="#856404"/>
+                    <Label Text="• Số dư quỹ là tổng số dư thực tế hiện tại"
+                           FontSize="12"
+                           TextColor="#856404"/>
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
